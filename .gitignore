@@ -1,0 +1,18 @@
+# Supabase config file - KEEP THIS SECRET!
+config.js
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
