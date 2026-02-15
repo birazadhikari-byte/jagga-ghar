@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JG · जग्गा घर – नेपाल जग्गा किनबेच</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Hind Siliguri', system-ui, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #1e293b;
+        }
+
+        :root {
+            --jg-green: #1f5e3a;
+            --jg-gold: #b68b40;
+            --jg-cream: #fef9e7;
+            --jg-red: #b91c1c;
+            --jg-blue: #1e4b6e;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--jg-green);
+        }
+
+        .logo i {
+            color: var(--jg-gold);
+        }
+
+        .logo span small {
+            font-size: 0.9rem;
+            color: var(--jg-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a3f2e 0%, #2d5a40 100%);
+            color: white;
+            padding: 3rem 0;
+            border-radius: 0 0 2rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 i {
+            color: var(--jg-gold);
+            font-style: normal;
+            border-bottom: 3px solid var(--jg-gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Panel */
+        .search-panel {
+            background: white;
+            border-radius: 50px;
+            padding: 0.3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            max-width: 900px;
+        }
+
+        .search-panel input,
+        .search-panel select {
+            flex: 1;
+            min-width: 160px;
+            padding: 1rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .search-btn {
+            background: var(--jg-gold);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .search-btn:hover {
+            background: #9a7633;
+        }
+
+        /* Land Converter Tool */
+        .converter-tool {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .converter-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--jg-green);
+        }
+
+        .converter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .converter-box {
+            background: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 1rem;
+        }
+
+        .converter-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--jg-green);
+            margin-bottom: 1rem;
+        }
+
+        .unit-input {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .unit-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .unit-input select {
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .conversion-result {
+            background: var(--jg-cream);
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            border-left: 4px solid var(--jg-gold);
+        }
+
+        /* Registration Info */
+        .registration-info {
+            background: linear-gradient(135deg, #1e4b6e 0%, #2d5f88 100%);
+            color: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.2rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .info-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--jg-gold);
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .info-card i {
+            color: var(--jg-gold);
+            width: 20px;
+        }
+
+        /* Property Cards with Enhanced Info */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            border: 1px solid #e9edf2;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(31,94,58,0.15);
+        }
+
+        .card-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .price-tag {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: var(--jg-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .land-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--jg-gold);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .location {
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .measurement-details {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .measure-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .measure-item i {
+            color: var(--jg-green);
+            width: 20px;
+        }
+
+        .legal-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .legal-badge {
+            background: #e6f7e6;
+            color: #1f5e3a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .legal-badge.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .legal-badge.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .registration-cost {
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.3rem 0;
+        }
+
+        .view-details {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--jg-green);
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .view-details:hover {
+            background: #154f2e;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .search-panel {
+                flex-direction: column;
+                border-radius: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                <span>JG <small>जग्गा घर</small></span>
+            </div>
+            <div>
+                <button class="search-btn" style="background: var(--jg-green); padding: 0.6rem 1.5rem;">
+                    <i class="fas fa-plus-circle"></i> जग्गा थप्नुहोस्
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>जग्गा घर <i>JG</i> मा <br>सस्तो मूल्य, भरपर्दो साथ</h1>
+            <p>Nepal's trusted marketplace — best prices for home & land. हजारौं खुसी ग्राहक</p>
+            
+            <div class="search-panel">
+                <input type="text" placeholder="स्थान: काठमाडौं, ललितपुर, पोखरा...">
+                <select>
+                    <option>जग्गा प्रकार (सबै)</option>
+                    <option>आवासीय जग्गा</option>
+                    <option>ब्यवसायिक जग्गा</option>
+                    <option>कृषि जग्गा</option>
+                    <option>घर प्लट</option>
+                </select>
+                <select>
+                    <option>बजेट (सबै)</option>
+                    <option>रू १० लाख मुनि</option>
+                    <option>रू २५ लाख सम्म</option>
+                    <option>रू ५० लाख सम्म</option>
+                    <option>रू १ करोड सम्म</option>
+                </select>
+                <button class="search-btn"><i class="fas fa-search"></i> खोज्नुहोस्</button>
+            </div>
+
+            <div style="margin-top: 1.5rem; display: flex; gap: 2rem;">
+                <span><i class="fas fa-check-circle" style="color: var(--jg-gold);"></i> १,२३४+ सूची</span>
+                <span><i class="fas fa-check-circle" style="color: var(--jg-gold);"></i> सरकारी रजिष्ट्रेसन</span>
+                <span><i class="fas fa-check-circle" style="color: var(--jg-gold);"></i> लालपुर्जा भएको</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Land Measurement Converter Tool -->
+        <div class="converter-tool">
+            <div class="converter-title">
+                <i class="fas fa-calculator fa-2x" style="color: var(--jg-gold);"></i>
+                <h2>नेपाली जग्गा नापी कन्भर्टर</h2>
+                <span style="margin-left: auto; background: #e2e8f0; padding: 0.5rem 1rem; border-radius: 2rem;">
+                    <i class="fas fa-info-circle"></i> कानुनी मापदण्ड अनुसार
+                </span>
+            </div>
+
+            <div class="converter-grid">
+                <!-- Pahad/Ropani System Converter -->
+                <div class="converter-box">
+                    <h3><i class="fas fa-mountain"></i> पहाडी क्षेत्र (रोपनी प्रणाली)</h3>
+                    <div class="unit-input">
+                        <input type="number" id="ropaniInput" placeholder="रोपनी" value="1" min="0" step="0.1">
+                        <select id="ropaniUnit">
+                            <option value="ropani">रोपनी</option>
+                            <option value="aana">आना</option>
+                            <option value="paisa">पैसा</option>
+                            <option value="dam">दाम</option>
+                        </select>
+                    </div>
+                    <div class="conversion-result" id="ropaniResult">
+                        १ रोपनी = ५०८.७ वर्गमिटर = ५४७६ वर्गफिट
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748b;">
+                        ⚡ १ रोपनी = १६ आना = ६४ पैसा = २५६ दाम
+                    </div>
+                </div>
+
+                <!-- Terai/Bigha System Converter -->
+                <div class="converter-box">
+                    <h3><i class="fas fa-water"></i> तराई क्षेत्र (बिघा प्रणाली)</h3>
+                    <div class="unit-input">
+                        <input type="number" id="bighaInput" placeholder="बिघा" value="1" min="0" step="0.1">
+                        <select id="bighaUnit">
+                            <option value="bigha">बिघा</option>
+                            <option value="kattha">कठ्ठा</option>
+                            <option value="dhur">धुर</option>
+                        </select>
+                    </div>
+                    <div class="conversion-result" id="bighaResult">
+                        १ बिघा = २० कठ्ठा = ३६४५ वर्गमिटर
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748b;">
+                        ⚡ १ बिघा = २० कठ्ठा = ४०० धुर
+                    </div>
+                </div>
+
+                <!-- Quick Reference -->
+                <div class="converter-box">
+                    <h3><i class="fas fa-book"></i> द्रुत रूपान्तरण</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                        <div>१ आना = ३१.८ वर्गमिटर</div>
+                        <div>१ कठ्ठा = ३३८.६ वर्गमिटर</div>
+                        <div>१ धुर = १६.९ वर्गमिटर</div>
+                        <div>१ रोपनी = ५०८.७ वर्गमिटर</div>
+                        <div>१ बिघा = ६,७७२.६ वर्गमिटर</div>
+                        <div>१ हेक्टर = १९.६५ रोपनी</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration & Legal Information -->
+        <div class="registration-info">
+            <h2 style="display: flex; align-items: center; gap: 1rem;">
+                <i class="fas fa-gavel"></i> जग्गा दर्ता तथा कानुनी जानकारी
+                <span style="background: var(--jg-gold); padding: 0.3rem 1rem; border-radius: 2rem; font-size: 1rem;">नियम अनुसार</span>
+            </h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4><i class="fas fa-file-signature"></i> दर्ता शुल्क (रजिष्ट्रेसन)</h4>
+                    <ul>
+                        <li><i class="fas fa-angle-right"></i> ५ लाख सम्म: ४.५%</li>
+                        <li><i class="fas fa-angle-right"></i> ५-२५ लाख: ५%</li>
+                        <li><i class="fas fa-angle-right"></i> २५-५० लाख: ५.५%</li>
+                        <li><i class="fas fa-angle-right"></i> ५० लाख - १ करोड: ६%</li>
+                        <li><i class="fas fa-angle-right"></i> १ करोड भन्दा माथि: ६.५%</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-building"></i> नगरपालिका शुल्क</h4>
+                    <ul>
+                        <li><i class="fas fa-angle-right"></i> महानगर: २.५%</li>
+                        <li><i class="fas fa-angle-right"></i> उपमहानगर: २%</li>
+                        <li><i class="fas fa-angle-right"></i> नगरपालिका: १.५%</li>
+                        <li><i class="fas fa-angle-right"></i> गाउँपालिका: १%</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-check-double"></i> आवश्यक कागजात</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> लालपुर्जा (मूल प्रति)</li>
+                        <li><i class="fas fa-check"></i> नापी नक्सा</li>
+                        <li><i class="fas fa-check"></i> राजीनामा पूर्जा</li>
+                        <li><i class="fas fa-check"></i> मालपोत कार्यालय स्वीकृति</li>
+                        <li><i class="fas fa-check"></i> नागरिकता प्रमाणपत्र</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Property Listings -->
+        <h2 style="font-size: 2rem; margin: 2rem 0 1rem;">
+            <span style="border-bottom: 4px solid var(--jg-gold);">उपलब्ध जग्गा तथा घर</span>
+        </h2>
+        
+        <div class="property-grid" id="propertyGrid"></div>
+    </div>
+
+    <script>
+        // Land Converter Functionality
+        function updateRopaniConversion() {
+            const input = document.getElementById('ropaniInput');
+            const unit = document.getElementById('ropaniUnit').value;
+            const value = parseFloat(input.value) || 0;
+            let result = '';
+
+            if (unit === 'ropani') {
+                result = `${value} रोपनी = ${(value * 508.7).toFixed(2)} वर्गमिटर = ${(value * 5476).toFixed(2)} वर्गफिट`;
+            } else if (unit === 'aana') {
+                result = `${value} आना = ${(value * 31.8).toFixed(2)} वर्गमिटर = ${(value * 342.25).toFixed(2)} वर्गफिट`;
+            } else if (unit === 'paisa') {
+                result = `${value} पैसा = ${(value * 7.95).toFixed(2)} वर्गमिटर = ${(value * 85.56).toFixed(2)} वर्गफिट`;
+            } else if (unit === 'dam') {
+                result = `${value} दाम = ${(value * 1.99).toFixed(2)} वर्गमिटर = ${(value * 21.42).toFixed(2)} वर्गफिट`;
+            }
+            document.getElementById('ropaniResult').textContent = result;
+        }
+
+        function updateBighaConversion() {
+            const input = document.getElementById('bighaInput');
+            const unit = document.getElementById('bighaUnit').value;
+            const value = parseFloat(input.value) || 0;
+            let result = '';
+
+            if (unit === 'bigha') {
+                result = `${value} बिघा = ${(value * 6772.6).toFixed(2)} वर्गमिटर = ${(value * 72900).toFixed(2)} वर्गफिट`;
+            } else if (unit === 'kattha') {
+                result = `${value} कठ्ठा = ${(value * 338.6).toFixed(2)} वर्गमिटर = ${(value * 3645).toFixed(2)} वर्गफिट`;
+            } else if (unit === 'dhur') {
+                result = `${value} धुर = ${(value * 16.9).toFixed(2)} वर्गमिटर = ${(value * 182.25).toFixed(2)} वर्गफिट`;
+            }
+            document.getElementById('bighaResult').textContent = result;
+        }
+
+        // Add event listeners
+        document.getElementById('ropaniInput').addEventListener('input', updateRopaniConversion);
+        document.getElementById('ropaniUnit').addEventListener('change', updateRopaniConversion);
+        document.getElementById('bighaInput').addEventListener('input', updateBighaConversion);
+        document.getElementById('bighaUnit').addEventListener('change', updateBighaConversion);
+
+        // Property Data with Nepali measurements
+        const properties = [
+            {
+                title: "बूढानीलकण्ठ आवासीय जग्गा",
+                location: "बूढानीलकण्ठ-४, काठमाडौं",
+                price: "रू २.८ करोड़",
+                landType: "आवासीय",
+                measurement: {
+                    ropani: 2,
+                    aana: 8,
+                    sqm: 1120,
+                    sqft: 12055
+                },
+                legal: {
+                    lalpurja: true,
+                    municipality: "महानगर",
+                    roadAccess: true,
+                    electricity: true
+                },
+                registrationCost: "रू १६.८ लाख",
+                image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "चाबहिल व्यवसायिक जग्गा",
+                location: "चाबहिल, काठमाडौं",
+                price: "रू ४.५ करोड़",
+                landType: "ब्यवसायिक",
+                measurement: {
+                    ropani: 3,
+                    aana: 4,
+                    sqm: 1680,
+                    sqft: 18085
+                },
+                legal: {
+                    lalpurja: true,
+                    municipality: "महानगर",
+                    roadAccess: true,
+                    electricity: true
+                },
+                registrationCost: "रू २७ लाख",
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "पोखरा लेकसाइड प्लट",
+                location: "लेकसाइड-६, पोखरा",
+                price: "रू १.२ करोड़",
+                landType: "पर्यटकीय",
+                measurement: {
+                    ropani: 1,
+                    aana: 2,
+                    sqm: 560,
+                    sqft: 6028
+                },
+                legal: {
+                    lalpurja: true,
+                    municipality: "उपमहानगर",
+                    roadAccess: true,
+                    electricity: true
+                },
+                registrationCost: "रू ७.२ लाख",
+                image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "बिराटनगर औद्योगिक जग्गा",
+                location: "रानी, बिराटनगर",
+                price: "रू ३.२ करोड़",
+                landType: "औद्योगिक",
+                measurement: {
+                    bigha: 1.5,
+                    kattha: 10,
+                    sqm: 10159,
+                    sqft: 109350
+                },
+                legal: {
+                    lalpurja: true,
+                    municipality: "महानगर",
+                    roadAccess: true,
+                    electricity: true
+                },
+                registrationCost: "रू १९.२ लाख",
+                image: "https://images.unsplash.com/photo-1600047509807-b1c1023d6d5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "भक्तपुर सांस्कृतिक क्षेत्र जग्गा",
+                location: "दरबार स्क्वायर नजिक, भक्तपुर",
+                price: "रू ९५ लाख",
+                landType: "आवासीय",
+                measurement: {
+                    ropani: 0.5,
+                    aana: 8,
+                    sqm: 280,
+                    sqft: 3014
+                },
+                legal: {
+                    lalpurja: true,
+                    municipality: "नगरपालिका",
+                    roadAccess: true,
+                    electricity: true
+                },
+                registrationCost: "रू ५.२३ लाख",
+                image: "https://images.unsplash.com/photo-1620336655055-088d06e36bf0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title: "चितवन कृषि जग्गा",
+                location: "भरतपुर-११, चितवन",
+                price: "रू ५५ लाख",
+                landType: "कृषि",
+                measurement: {
+                    bigha: 0.75,
+                    kattha: 5,
+                    sqm: 5079,
+                    sqft: 54675
+                },
+                legal: {
+                    lalpurja: true,
+                    municipality: "गाउँपालिका",
+                    roadAccess: false,
+                    electricity: true
+                },
+                registrationCost: "रू ३.०३ लाख",
+                image: "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // Render property cards
+        function renderProperties() {
+            const grid = document.getElementById('propertyGrid');
+            grid.innerHTML = properties.map(prop => {
+                // Format measurement display based on region
+                let measurementText = '';
+                if (prop.measurement.ropani) {
+                    measurementText = `${prop.measurement.ropani} रोपनी ${prop.measurement.aana} आना`;
+                } else {
+                    measurementText = `${prop.measurement.bigha} बिघा ${prop.measurement.kattha} कठ्ठा`;
+                }
+
+                return `
+                    <div class="property-card">
+                        <div class="card-img" style="background-image: url('${prop.image}')">
+                            <span class="price-tag">${prop.price}</span>
+                            <span class="land-badge">${prop.landType}</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>${prop.title}</h3>
+                            <div class="location">
+                                <i class="fas fa-map-marker-alt"></i> ${prop.location}
+                            </div>
+                            
+                            <div class="measurement-details">
+                                <div class="measure-item">
+                                    <i class="fas fa-vector-square"></i>
+                                    <span>${measurementText}</span>
+                                </div>
+                                <div class="measure-item">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span>${prop.measurement.sqft.toLocaleString()} वर्गफिट</span>
+                                </div>
+                                <div class="measure-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>${Math.round(prop.measurement.sqft / (prop.measurement.ropani || prop.measurement.bigha))}/इकाई</span>
+                                </div>
+                                <div class="measure-item">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>दर्ता: ${prop.registrationCost}</span>
+                                </div>
+                            </div>
+
+                            <div class="legal-badges">
+                                <span class="legal-badge"><i class="fas fa-check-circle"></i> लालपुर्जा</span>
+                                <span class="legal-badge ${prop.legal.municipality === 'गाउँपालिका' ? 'info' : ''}">
+                                    <i class="fas fa-building"></i> ${prop.legal.municipality}
+                                </span>
+                                <span class="legal-badge ${prop.legal.roadAccess ? '' : 'warning'}">
+                                    <i class="fas ${prop.legal.roadAccess ? 'fa-road' : 'fa-exclamation-triangle'}"></i>
+                                    ${prop.legal.roadAccess ? 'सडक पहुँच' : 'सडक नपुगेको'}
+                                </span>
+                            </div>
+
+                            <div class="registration-cost">
+                                <div class="cost-row">
+                                    <span><i class="fas fa-file-invoice"></i> दर्ता शुल्क:</span>
+                                    <span><strong>${prop.registrationCost}</strong></span>
+                                </div>
+                                <div class="cost-row">
+                                    <span><i class="fas fa-city"></i> नगर शुल्क:</span>
+                                    <span>${prop.legal.municipality === 'महानगर' ? '२.५%' : prop.legal.municipality === 'उपमहानगर' ? '२%' : prop.legal.municipality === 'नगरपालिका' ? '१.५%' : '१%'}</span>
+                                </div>
+                            </div>
+
+                            <button class="view-details">
+                                <i class="fas fa-file-contract"></i> जग्गा विवरण हेर्नुहोस्
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateRopaniConversion();
+            updateBighaConversion();
+            renderProperties();
+        });
+    </script>
+</body>
+</html>
