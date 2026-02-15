@@ -877,9 +877,16 @@
 
     <script>
         // ==================== SUPABASE CONFIGURATION ====================
-        // Credentials come from config.js - NO KEYS EXPOSED HERE!
-        const SUPABASE_URL = window.JG_CONFIG?.SUPABASE_URL || '';
-        const SUPABASE_ANON_KEY = window.JG_CONFIG?.SUPABASE_ANON_KEY || '';
+        // For Vercel environment variables + local config fallback
+        const SUPABASE_URL = 
+            typeof process !== 'undefined' && process.env.SUPABASE_URL 
+            ? process.env.SUPABASE_URL 
+            : window.JG_CONFIG?.SUPABASE_URL || '';
+            
+        const SUPABASE_ANON_KEY = 
+            typeof process !== 'undefined' && process.env.SUPABASE_ANON_KEY 
+            ? process.env.SUPABASE_ANON_KEY 
+            : window.JG_CONFIG?.SUPABASE_ANON_KEY || '';
         
         // Initialize Supabase
         const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
